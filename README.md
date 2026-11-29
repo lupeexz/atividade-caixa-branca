@@ -128,6 +128,8 @@ Esses dois ensaios verificam o fluxo excepcional sob injeção controlada. O tes
 
 ### Interpretação da cobertura
 
+A severidade decorre do efeito sobre o estoque. A falha de saldo é crítica porque uma operação comum, repetida em sequência, pode confirmar retiradas superiores à quantidade disponível. A perda do registro e a ocultação de falhas de arquivo são de severidade alta porque comprometem a conferência das saídas e podem levar o operador a tratar um erro de E/S como falta de estoque. A documentação dos contratos é de severidade baixa porque afeta a compreensão e a manutenção, sem alterar diretamente os dados. O teste S02 demonstra a ausência do conteúdo do registro após o retorno de sucesso no ambiente avaliado. O risco de vazamento de descritores decorre da inspeção dos recursos que ficam abertos, pois a suíte não mede o consumo de descritores.
+
 Os cinco caminhos de consulta e os quatro de saída formam bases independentes porque cada caminho, depois do primeiro de sua base, introduz pelo menos uma aresta ausente nos anteriores. Nos testes regulares, C01, C02 e C04 exercitam Q1, Q2 e Q4. C03 repete o retorno do laço duas vezes, enquanto as consultas internas de S06 e S08 o percorrem uma vez antes do EOF, reproduzindo Q3. S01, S02 e S03 exercitam S1, S2 e S3 no legado. F01 e F02 confirmam os desvios restantes Q5 e S4 na cópia instrumentada. Combinadas, essas execuções exercitam as 14 arestas do grafo de consulta e as 12 do grafo de saída. Essa conclusão vale para os fluxos modelados e para os dados testados. Ela não estabelece que todas as combinações de entradas, níveis de repetição ou falhas externas foram verificadas.
 
 | Aspecto | Original | Revisado |
