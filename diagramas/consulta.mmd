@@ -1,0 +1,26 @@
+flowchart TD
+  N1["1 · Entrada"]
+  N2["2 · Inicializa quantidade = 0"]
+  N3["3 · Abre leitor (l. 13–14)"]
+  N4["4 · Lê próxima linha (l. 15)"]
+  N5{"5 · Linha diferente de null?"}
+  N6["6 · Separa colunas (l. 16)"]
+  N7{"7 · Código coincide? (l. 17)"}
+  N8["8 · Converte e executa break"]
+  N9["9 · catch IOException (l. 22)"]
+  N10["10 · Retorna quantidade (l. 25)"]
+  N11["11 · Saída"]
+  N1 --> N2
+  N2 --> N3
+  N3 --> N4
+  N3 -->|IOException| N9
+  N4 --> N5
+  N4 -->|IOException| N9
+  N5 -->|sim| N6
+  N5 -->|não (EOF)| N10
+  N6 --> N7
+  N7 -->|sim| N8
+  N7 -->|não| N4
+  N8 -->|break| N10
+  N9 --> N10
+  N10 --> N11

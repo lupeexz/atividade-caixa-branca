@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 705" role="img" aria-label="Grafo de fluxo do método saida">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#36546a"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;font-size:13px;fill:#102d40}.edge{font-size:12px;paint-order:stroke;stroke:#f5f9fc;stroke-width:4px;stroke-linejoin:round}</style>
+<rect width="100%" height="100%" fill="#f5f9fc"/>
+<polyline points="300,69 300,86" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="300,134 300,164" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="300,236 300,276" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="322" y="249" text-anchor="middle" class="edge">sim</text>
+<polyline points="440,200 830,200 830,570 760,570" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="565" y="190" text-anchor="middle" class="edge">não</text>
+<polyline points="300,324 300,366" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="410,300 690,300 690,446" fill="none" stroke="#a44832" stroke-dasharray="6 4" marker-end="url(#arrow)"/><text x="550" y="293" text-anchor="middle" class="edge">IOException</text>
+<polyline points="300,414 300,456" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="410,390 610,390 610,446" fill="none" stroke="#a44832" stroke-dasharray="6 4" marker-end="url(#arrow)"/><text x="510" y="383" text-anchor="middle" class="edge">IOException</text>
+<polyline points="300,504 300,546" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="300,594 300,665 360,665" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="650,494 650,546" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="650,594 650,665 580,665" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<rect x="190" y="21" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="300" y="49" text-anchor="middle">1 · Entrada</text>
+<rect x="190" y="86" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="300" y="114" text-anchor="middle">2 · Consulta quantidade (l. 29)</text>
+<polygon points="300,164 440,200 300,236 160,200" fill="#d7edf9" stroke="#264d6b"/><text x="300" y="204" text-anchor="middle">3 · Quantidade ≤ disponível?</text>
+<rect x="190" y="276" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="300" y="304" text-anchor="middle">4 · Abre FileWriter (l. 32)</text>
+<rect x="190" y="366" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="300" y="394" text-anchor="middle">5 · Escreve registro (l. 33)</text>
+<rect x="190" y="456" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="300" y="484" text-anchor="middle">6 · Atualiza última movimentação</text>
+<rect x="190" y="546" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="300" y="574" text-anchor="middle">7 · Retorna true (l. 35)</text>
+<rect x="540" y="446" width="220" height="48" rx="9" fill="#fff0e7" stroke="#264d6b"/><text x="650" y="474" text-anchor="middle">8 · catch IOException (l. 36)</text>
+<rect x="540" y="546" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="650" y="574" text-anchor="middle">9 · Retorna false (l. 40)</text>
+<rect x="360" y="641" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="470" y="669" text-anchor="middle">10 · Saída</text>
+</svg>

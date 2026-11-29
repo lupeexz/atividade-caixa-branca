@@ -13,6 +13,7 @@ Requisito de execução dos testes: JDK 17 ou superior. No PowerShell, execute n
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\testes\executar.ps1
+powershell -ExecutionPolicy Bypass -File .\testes\falhas-injetadas.ps1
 ```
 
 Se o JDK estiver fora do PATH, informe a pasta `bin` com `-JdkBin`. O script compila original e revisado separadamente porque os dois arquivos declaram a mesma classe. Cada combinação de caso e versão roda em um processo Java com diretório temporário próprio. As divergências esperadas do legado aparecem no relatório. O script termina com erro se a compilação falhar ou se a versão revisada divergir do contrato testado.
@@ -77,7 +78,7 @@ Os caminhos estão na ordem em que acrescentam arestas ao conjunto. Cada linha d
 
 ## 6. Matriz e resultados
 
-Execução realizada em Windows com Eclipse Temurin OpenJDK 21.0.13. Foram **16 casos por versão**. O original teve **6 aprovações e 10 divergências**. O revisado teve **16 aprovações**. Os resultados foram comparados com o contrato desejado após a revisão. A evidência contém uma linha por caso e por versão, com esperado, observado e situação.
+Execução realizada em Windows com Eclipse Temurin OpenJDK 21.0.13. Foram **17 casos por versão**. O original teve **6 aprovações e 11 divergências**. O revisado teve **17 aprovações**. Os resultados foram comparados com o contrato desejado após a revisão. A evidência contém uma linha por caso e por versão, com esperado, observado e situação. Dois ensaios adicionais verificaram as arestas excepcionais em uma cópia instrumentada do original.
 
 Os caminhos da matriz referem-se ao legado. Nos resultados compostos aparecem, conforme o caso, retorno, existência ou conteúdo do arquivo, último código registrado e saldo final. Uma posição vazia indica texto vazio. `true/true/null` em S06 significa retorno verdadeiro, arquivo criado e valor nulo em `ultimaMovimentacao`.
 
@@ -99,12 +100,22 @@ Os caminhos da matriz referem-se ao legado. Nos resultados compostos aparecem, c
 | [S06](evidencias/execucao.txt#L14) | `registrarSaida` | S2 / Q3 | null, 0 | CSV `A;5`, sem histórico | `IllegalArgumentException/false/` | `true/true/null` · FALHOU | `IllegalArgumentException/false/` · PASSOU |
 | [S07](evidencias/execucao.txt#L15) | `registrarSaida` | S2 duas vezes / Q2 | duas saídas de 4 para A | CSV `A;5`, mesma instância | `true/false/1` | `true/true/5` · FALHOU | `true/false/1` · PASSOU |
 | [S08](evidencias/execucao.txt#L16) | `registrarSaida` | S1 / Q3 | B, 1 | CSV `A;5`, sem histórico | `false/false/` | `false/false/` · PASSOU | `false/false/` · PASSOU |
+| [S09](evidencias/execucao.txt#L17) | `registrarSaida` e `consultarQuantidade` | S2 duas vezes / Q2 | saídas de 2 e 1 para A, seguidas de consulta em nova instância | CSV `A;5`, sem histórico | `true/true/A;2,A;1/2` | `true/true//5` · FALHOU | `true/true/A;2,A;1/2` · PASSOU |
 
 ¹ A fase da falha em C05 depende do sistema operacional: o acesso ao diretório pode falhar já na abertura. A execução comprova o tratamento público de E/S, mas não distingue a aresta 3→9 da aresta 4→9.
 
 ² C06 e C07 alcançam o nó de conversão e terminam com exceção não verificada no legado. Eles não concluem o caminho Q2.
 
-Para exercitar **Q5** e **S4** de forma determinística, uma versão de teste instrumentada poderia receber uma fábrica de leitores e escritores. Em Q5, a fábrica abre normalmente e o leitor simulado lança `IOException` no primeiro `readLine`. Em S4, a construção do escritor funciona e o simulado lança `IOException` em `write`. A simulação não foi executada. S03 demonstra falha real de acesso ao histórico; no revisado ela já é detectada ao carregar o saldo, antes da escrita.
+### Ensaios com falhas injetadas
+
+O script [falhas-injetadas.ps1](testes/falhas-injetadas.ps1) compila uma cópia temporária do original com subclasses de `BufferedReader` e `FileWriter`. Os construtores abrem arquivos reais. As sobrescritas lançam `IOException` exatamente em `readLine` ou `write`. O script verifica que o ponto foi atingido e confere o retorno do legado. O arquivo em `original/` permanece intacto.
+
+| ID | Método e caminho | Entrada | Pré-condição e ponto da falha | Esperado no legado | Observado | Evidência |
+|---|---|---|---|---|---|---|
+| F01 | `consultarQuantidade` / Q5 | A | CSV `A;5`; abertura do leitor concluída; exceção na primeira leitura | `0` | `0` · PASSOU | [Saída](evidencias/falhas-injetadas.txt#L1) |
+| F02 | `registrarSaida` / S4 | A, 1 | CSV `A;5`; abertura do escritor concluída; exceção na escrita | `false`, último código vazio | `false`, último código vazio · PASSOU | [Saída](evidencias/falhas-injetadas.txt#L3) |
+
+Esses dois ensaios verificam o fluxo excepcional sob injeção controlada. O teste S03 usa uma falha real de acesso ao histórico. No revisado, ela é detectada durante o carregamento do saldo, antes da escrita.
 
 ## 7. Comparação antes e depois
 

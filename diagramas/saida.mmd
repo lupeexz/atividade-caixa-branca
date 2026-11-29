@@ -1,0 +1,23 @@
+flowchart TD
+  N1["1 · Entrada"]
+  N2["2 · Consulta quantidade (l. 29)"]
+  N3{"3 · Quantidade ≤ disponível?"}
+  N4["4 · Abre FileWriter (l. 32)"]
+  N5["5 · Escreve registro (l. 33)"]
+  N6["6 · Atualiza última movimentação"]
+  N7["7 · Retorna true (l. 35)"]
+  N8["8 · catch IOException (l. 36)"]
+  N9["9 · Retorna false (l. 40)"]
+  N10["10 · Saída"]
+  N1 --> N2
+  N2 --> N3
+  N3 -->|sim| N4
+  N3 -->|não| N9
+  N4 --> N5
+  N4 -->|IOException| N8
+  N5 --> N6
+  N5 -->|IOException| N8
+  N6 --> N7
+  N7 --> N10
+  N8 --> N9
+  N9 --> N10

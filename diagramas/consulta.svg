@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 752" role="img" aria-label="Grafo de fluxo do método consulta">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#36546a"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;font-size:13px;fill:#102d40}.edge{font-size:12px;paint-order:stroke;stroke:#f5f9fc;stroke-width:4px;stroke-linejoin:round}</style>
+<rect width="100%" height="100%" fill="#f5f9fc"/>
+<polyline points="360,69 360,84" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="360,132 360,146" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="360,194 360,208" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="470,170 700,170 700,366" fill="none" stroke="#a44832" stroke-dasharray="6 4" marker-end="url(#arrow)"/><text x="585" y="163" text-anchor="middle" class="edge">IOException</text>
+<polyline points="360,256 360,280" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="470,232 635,232 635,366" fill="none" stroke="#a44832" stroke-dasharray="6 4" marker-end="url(#arrow)"/><text x="552.5" y="225" text-anchor="middle" class="edge">IOException</text>
+<polyline points="360,352 360,366" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="382" y="352" text-anchor="middle" class="edge">sim</text>
+<polyline points="500,316 820,316 820,640 780,640" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="590" y="306" text-anchor="middle" class="edge">não (EOF)</text>
+<polyline points="360,414 360,440" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="360,512 360,532" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="382" y="515" text-anchor="middle" class="edge">sim</text>
+<polyline points="220,476 110,476 110,232 250,232" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="145" y="465" text-anchor="middle" class="edge">não</text>
+<polyline points="470,556 670,556 670,616" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/><text x="550" y="547" text-anchor="middle" class="edge">break</text>
+<polyline points="740,414 740,616" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<polyline points="670,664 670,686" fill="none" stroke="#36546a"  marker-end="url(#arrow)"/>
+<rect x="250" y="21" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="360" y="49" text-anchor="middle">1 · Entrada</text>
+<rect x="250" y="84" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="360" y="112" text-anchor="middle">2 · Inicializa quantidade = 0</text>
+<rect x="250" y="146" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="360" y="174" text-anchor="middle">3 · Abre leitor (l. 13–14)</text>
+<rect x="250" y="208" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="360" y="236" text-anchor="middle">4 · Lê próxima linha (l. 15)</text>
+<polygon points="360,280 500,316 360,352 220,316" fill="#d7edf9" stroke="#264d6b"/><text x="360" y="320" text-anchor="middle">5 · Linha diferente de null?</text>
+<rect x="250" y="366" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="360" y="394" text-anchor="middle">6 · Separa colunas (l. 16)</text>
+<polygon points="360,440 500,476 360,512 220,476" fill="#d7edf9" stroke="#264d6b"/><text x="360" y="480" text-anchor="middle">7 · Código coincide? (l. 17)</text>
+<rect x="250" y="532" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="360" y="560" text-anchor="middle">8 · Converte e executa break</text>
+<rect x="560" y="366" width="220" height="48" rx="9" fill="#fff0e7" stroke="#264d6b"/><text x="670" y="394" text-anchor="middle">9 · catch IOException (l. 22)</text>
+<rect x="560" y="616" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="670" y="644" text-anchor="middle">10 · Retorna quantidade (l. 25)</text>
+<rect x="560" y="686" width="220" height="48" rx="9" fill="white" stroke="#264d6b"/><text x="670" y="714" text-anchor="middle">11 · Saída</text>
+</svg>

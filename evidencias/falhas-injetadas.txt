@@ -1,0 +1,4 @@
+Q5: abertura concluida; IOException injetada em readLine
+Q5 | esperado=0 | observado=0 | PASSOU
+S4: abertura concluida; IOException injetada em write
+S4 | esperado=false/[] | observado=false/[] | PASSOU
